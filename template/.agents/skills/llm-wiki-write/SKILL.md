@@ -70,3 +70,5 @@ accessed: YYYY-MM-DD
 - `raw:` — `raw/`からのファイルパスを書く
 - `source_url:` — URL参照ソースのURLを書く。リポジトリの場合は検証できるよう`commit:`に参照時のcommit hashを固定して併記する
 - `accessed:` — 外部URL等を参照・取得した日を書く任意項目
+
+`summary:` に LaTeX などバックスラッシュを含む場合は YAML の単一引用符で囲む（`summary: '$\sigma(t)=\sqrt{t}$'`）。二重引用符の中の `\s` などは不正なエスケープで、YAML として読めない。単一引用符の中の `'` は `''` と書く。lint は引用符の不整合と二重引用符内のバックスラッシュを検出する。
