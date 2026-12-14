@@ -749,3 +749,7 @@ root schema移行で形式だけでなく、現行schemaを説明する記述が
 ## [2026-12-14] file-back | マクロ操作skillとミクロ文章心得の直交性と共有参照
 
 `llm-wiki-write` と `writing.md`（`kuden:writing` 由来）を比較し、マクロ操作層（`write`・`pr`・`review`）とミクロ文章層の直交性を [[日本語矯正Agent Skill群の設計空間]] と [[テンプレート草案 作業台帳とPRレビューの分担]] に反映した。文章心得の正本を `.agents/references/writing.md` へ移し3スキル共通参照とした。analyses更新2件。
+
+## [2026-12-14] file-back | PR #10 の再レビューに基づく原典事実・手順記述・summaryの訂正
+
+[PR #10 の再レビュー](https://github.com/takker99/llm-wiki-research/pull/10#issuecomment-7701243725)を受け、[[2026-12-14 shokai agent-skills (sanity-review・kuden)]] の原典条件・警告配置先、[[テンプレート草案 作業台帳とPRレビューの分担]] の予備調査手順・`summary:` 主題・リンク表記、および [[日本語矯正Agent Skill群の設計空間]] の原典射程表現・`summary:` 主題を訂正した。sources更新1件、analyses更新2件。
