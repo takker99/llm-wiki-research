@@ -761,3 +761,7 @@ root schema移行で形式だけでなく、現行schemaを説明する記述が
 ## [2026-12-14] file-back | PR #10 の方針確定（Callout統一・SKILL文面へのwriting.md自己適用）
 
 PR #10 の人間判断事項のうち、単独実行警告の `> [!WARNING]` Callout 統一、出力先固定理由と担当tier未確認時の扱い明文化、および [[プロンプト自己言及汚染]] 回避のための `llm-wiki-review/SKILL.md` 自身への `writing.md` 心得3・4自己適用を [[テンプレート草案 作業台帳とPRレビューの分担]] に反映した。analyses更新1件。
+
+## [2026-12-14] file-back | Hydrogen実験によるwriting.md心得3ただし書きの反証と削除
+
+`gemini-4-hydrogen-tiered-high` に心得3のただし書き削除版 `writing.md` を渡して PR #10 コメント2件を書き直させた結果、1段落散文化は起きず心得4の子リスト展開で箇条書き・見出し・番号リストが増加し情報欠落も0件であることを確認した。両版 `.agents/references/writing.md` から同ただし書きを削除し、`llm-wiki-review/SKILL.md` の項目ラベル太字も揃えた上で、実験結果と旧→新の判断系譜を [[日本語矯正Agent Skill群の設計空間]] と [[テンプレート草案 作業台帳とPRレビューの分担]] へ記録した。analyses更新2件。
