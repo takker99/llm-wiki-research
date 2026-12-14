@@ -1,12 +1,13 @@
 ---
-summary: "OSS矯正skill 8種の階層×アーキテクチャ比較。「検出は機械・判断はAI」、無制約推敲は事実を壊す、機械文体lintの過剰規制による研究ノート構造散文化アンチパターン（status: tentatively-adopted, 2026-11-03更新）"
+summary: "OSS矯正skill 8種とkuden:writingの比較。「検出は機械・判断はAI」、無制約推敲の事実破壊、機械文体lint過剰規制による研究ノート構造散文化アンチパターンを踏まえ、マクロ操作skill群と直交するミクロ文章層を.agents/references/writing.mdに集約し3スキルから共有参照する（心得3は原典通り・心得4のみ簡潔併記例外、Hydrogen実験で散文化不発生を確認。status: tentatively-adopted, 2026-12-14更新）"
 status: tentatively-adopted
 date: 2026-10-27
-updated: 2026-11-03
+updated: 2026-12-14
 tags: [template-design, japanese-writing, agent-skills, skill-design]
 sources:
   - "[[2026-10-27 低コストLLMの日本語矯正とスキル設計]]"
   - "[[下流wikiの大規模リストラクチャリングと文体・リンク規約の検証]]"
+  - "[[2026-12-14 shokai agent-skills (sanity-review・kuden)]]"
 ---
 
 # 日本語矯正Agent Skill群の設計空間
@@ -45,6 +46,8 @@ OSSコミュニティの日本語文体・語彙矯正Agent Skill群を、LLM Wi
   - したがって `lint.sh` で機械的に禁止してよい表層ルールは **`CHAR_DRIFT`（簡体字・繁体字混入）** と **`STYLE_SPACE`（和欧間の不要な半角空白）** のみに限定し、構造化された研究ノート（箇条書き・番号付きリスト・階層リスト・ラベル付き箇条書き `- **項目名**: 説明`・表・Callout）を阻害する機械検査は入れてはならない
 - **6項目言い直しテスト・対比例文の配置**: SKILL.md本体に載せるかreferencesに退避するかは、トークン上限（5,000未満）との兼ね合いで決める → [[AGENTS.md+SKILL.md二層設計]]
 - 規約文書自体の文体が手本になる問題は[[プロンプト自己言及汚染]]
+- **`kuden:writing` との比較と `.agents/references/writing.md` 共有参照の判断（2026-12-14・同日Hydrogen実験で改訂）**: [[2026-12-14 shokai agent-skills (sanity-review・kuden)]] の `kuden:writing` のうち、心得1（解釈ブレ防止）・心得2（誰の何の話か明示）・心得5（和欧間空白禁止）・心得6（URL末尾句点禁止）は、本wikiの命題構造保全と `STYLE_SPACE` に整合する。当初は機械lint実証で観察された構造散文化との衝突を懸念し、心得3に項目ラベル・表・Calloutを保護するただし書きを添えていた。しかし同日、`gemini-4-hydrogen-tiered-high` にただし書き削除版 `writing.md` を渡して PR #10 のレビューコメント2件（計26,112字）を書き直させたところ、1段落散文化は一切起きず、心得4の子リスト展開によりむしろ箇条書き（65→74、89→110）・見出し（12→14）・番号リスト（21→27）が増加し、URL・SHA欠落0件のまま項目ラベルの太字除去後も視認性が保たれた（なお比較対象として試した `gemini-3.5-flash-lite` は長文をほぼ原文丸コピーで返した）。これにより「機械lintによる6種記号の0件強制」と「プロンプト規範の心得3＋4」の挙動差が実証されたため、心得3のただし書きは削除し、心得4の簡潔併記例外（略語展開・出典・SHA・数値条件）のみを残した（Markdown表・Calloutを含む文書での実測は未確認）。
+- **マクロ操作層とミクロ文章層の直交性（`llm-wiki-write` と `llm-wiki-pr` を統合しない理由）**: `llm-wiki-write`（知識ネットワークへの編み込み手順・`[[wikilink]]`・`sources/`・`log.md`）と `llm-wiki-pr`（今回限りの変更判断・GitHub運用・動作確認・squash merge）は時間軸・構造単位・リンク記法が異なるマクロ操作層であり、1スキルへ統合すると [[Instruction Dilution]] とトリガー混線を招く。一方、文レベルの解釈ブレ防止と表記規律（ミクロ文章層）は両者および `llm-wiki-review` に直交して共通に効く。独立した横断skillにすると複数LLMで自動ロードが不安定になりやすいため、操作skillは3つに分けたまま、調整した `.agents/references/writing.md` を単一正本として置き、3スキルすべてから明示パスで共有参照する構成を採った（→ [[テンプレート草案 作業台帳とPRレビューの分担]]）
 
 ## Open Question
 

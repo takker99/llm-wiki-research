@@ -733,3 +733,43 @@ root schema移行で形式だけでなく、現行schemaを説明する記述が
 ## [2026-12-14] file-back | PR作成前に判断を失いうる条件
 
 [PR #9のレビュー](https://github.com/takker99/llm-wiki-research/pull/9#issuecomment-7699038778)を受けて[[テンプレート草案 作業台帳とPRレビューの分担]]に残件の正本と未決の引き継ぎ条件を記録した。[[2026-12-14 レビューで重要なのは検証ではなく主張の方 (shokai)]]を原典に接続。analyses更新1件、sources新規1件。
+
+## [2026-12-14] file-back | 設計の再検討条件と外部指摘の適用範囲
+
+[[テンプレート草案 作業台帳とPRレビューの分担]]に、LintとReviewの共通化を再検討する条件と、PR #8・#9で規則の適用範囲を照合して指摘を選別した事例を編み込んだ。analyses更新1件。
+
+## [2026-12-14] file-back | PR #10のレビューに基づく設計草案の表現訂正
+
+[PR #10のレビュー](https://github.com/takker99/llm-wiki-research/pull/10#issuecomment-7700002183)を受け、[[テンプレート草案 作業台帳とPRレビューの分担]]のPR #9相対表現とPR #8コメントへの根拠帰属を一次資料に合わせて訂正し、[[自己消費ループ]]へ接続した。analyses更新1件。
+
+## [2026-12-14] file-back | shokai/agent-skillsの検証プロトコルとkuden心得の取り込み判断
+
+[[2026-12-14 shokai agent-skills (sanity-review・kuden)]] を原典として新設し、[[テンプレート草案 作業台帳とPRレビューの分担]] に対象非依存8節テンプレート・ハイブリッドモデル要件・references分離の設計判断を反映。[[日本語矯正Agent Skill群の設計空間]] には `kuden:writing` の心得3・4と構造散文化アンチパターンの衝突および `references/writing.md` 同梱判断を編み込んだ。sources新規1件、analyses更新2件。
+
+## [2026-12-14] file-back | マクロ操作skillとミクロ文章心得の直交性と共有参照
+
+`llm-wiki-write` と `writing.md`（`kuden:writing` 由来）を比較し、マクロ操作層（`write`・`pr`・`review`）とミクロ文章層の直交性を [[日本語矯正Agent Skill群の設計空間]] と [[テンプレート草案 作業台帳とPRレビューの分担]] に反映した。文章心得の正本を `.agents/references/writing.md` へ移し3スキル共通参照とした。analyses更新2件。
+
+## [2026-12-14] file-back | PR #10 の再レビューに基づく原典事実・手順記述・summaryの訂正
+
+[PR #10 の再レビュー](https://github.com/takker99/llm-wiki-research/pull/10#issuecomment-7701243725)を受け、[[2026-12-14 shokai agent-skills (sanity-review・kuden)]] の原典条件・警告配置先、[[テンプレート草案 作業台帳とPRレビューの分担]] の予備調査手順・`summary:` 主題・リンク表記、および [[日本語矯正Agent Skill群の設計空間]] の原典射程表現・`summary:` 主題を訂正した。sources更新1件、analyses更新2件。
+
+## [2026-12-14] file-back | PR #10 再レビューの派生知見（外部CLI上書き・再構築回帰・summary主題脱落）
+
+[PR #10 の再レビュー](https://github.com/takker99/llm-wiki-research/pull/10#issuecomment-7701243725)で得た派生知見3点を編み込んだ。[[テンプレート草案 作業台帳とPRレビューの分担]] に外部CLI既定設定の明示上書き実測とスキル大幅再構築時の過去修正回帰を追記し、[[index.md存廃の設計判断]] にsame-edit更新時の既存主題脱落インシデント（ PR #8 と #10 ）を記録した。analyses更新2件。
+
+## [2026-12-14] file-back | PR #10 の方針確定（Callout統一・SKILL文面へのwriting.md自己適用）
+
+PR #10 の人間判断事項のうち、単独実行警告の `> [!WARNING]` Callout 統一、出力先固定理由と担当tier未確認時の扱い明文化、および [[プロンプト自己言及汚染]] 回避のための `llm-wiki-review/SKILL.md` 自身への `writing.md` 心得3・4自己適用を [[テンプレート草案 作業台帳とPRレビューの分担]] に反映した。analyses更新1件。
+
+## [2026-12-14] file-back | Hydrogen実験によるwriting.md心得3ただし書きの反証と削除
+
+`gemini-4-hydrogen-tiered-high` に心得3のただし書き削除版 `writing.md` を渡して PR #10 コメント2件を書き直させた結果、1段落散文化は起きず心得4の子リスト展開で箇条書き・見出し・番号リストが増加し情報欠落も0件であることを確認した。両版 `.agents/references/writing.md` から同ただし書きを削除し、`llm-wiki-review/SKILL.md` の項目ラベル太字も揃えた上で、実験結果と旧→新の判断系譜を [[日本語矯正Agent Skill群の設計空間]] と [[テンプレート草案 作業台帳とPRレビューの分担]] へ記録した。analyses更新2件。
+
+## [2026-12-14] file-back | 概要欄の評価を過去のレビューから分離する
+
+再レビューで説明不足を補ってしまわないよう、既存の議論と差分の取得を概要欄の評価記録後に移した。[[テンプレート草案 作業台帳とPRレビューの分担]]を更新。analyses更新1件。
+
+## [2026-12-14] file-back | shokai/agent-skillsと本wiki 3層・2スキルの対応表
+
+[[テンプレート草案 作業台帳とPRレビューの分担]] に、`conversation-context-export`・`kuden:github`・`sanity-review` と本wikiの3層（ `next.d/`・PR概要欄・ `wiki/` ）および `llm-wiki-pr`・`llm-wiki-review` の対応表と、exportファイル廃止に伴う構造差を追記した。analyses更新1件。
