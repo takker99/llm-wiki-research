@@ -769,3 +769,7 @@ PR #10 の人間判断事項のうち、単独実行警告の `> [!WARNING]` Cal
 ## [2026-12-14] file-back | 概要欄の評価を過去のレビューから分離する
 
 再レビューで説明不足を補ってしまわないよう、既存の議論と差分の取得を概要欄の評価記録後に移した。[[テンプレート草案 作業台帳とPRレビューの分担]]を更新。analyses更新1件。
+
+## [2026-12-14] file-back | shokai/agent-skillsと本wiki 3層・2スキルの対応表
+
+[[テンプレート草案 作業台帳とPRレビューの分担]] に、`conversation-context-export`・`kuden:github`・`sanity-review` と本wikiの3層（ `next.d/`・PR概要欄・ `wiki/` ）および `llm-wiki-pr`・`llm-wiki-review` の対応表と、exportファイル廃止に伴う構造差を追記した。analyses更新1件。

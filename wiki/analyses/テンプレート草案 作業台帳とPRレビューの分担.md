@@ -9,6 +9,18 @@ tags: [template-design]
 
 [[テンプレート草案 Contextを用途別に生成する]]をGitHubのPRがある環境で具体化する。2026-12-14の作者との対話による設計案で、設計と配布版の実装は別PR（ #9 と #10 ）に分けた。[[2026-12-14 レビューで重要なのは検証ではなく主張の方 (shokai)]]から、`conversation-context-export` で不採用理由を明文化し、`sanity-review` でその判断も検証する考え方を採る。既存skillとの互換性より、人間が引き継ぎを管理せずにコード以外の主張も検証できることを優先する。
 
+## shokai/agent-skillsとの対応関係
+
+`llm-wiki-pr` は `conversation-context-export` の直訳ではなく、`conversation-context-export` が1ファイルへ書き出していた内容を性質ごとに3層へ解体・振り分ける役割と、[[2026-12-14 shokai agent-skills (sanity-review・kuden)]] の `kuden:github` に相当するPR運用作法を兼ねる。独立したexportファイルを維持するとwikiとの二重更新で食い違うため廃止した。
+
+| shokai/agent-skills側 | 役割 | 本wiki側での対応 |
+|---|---|---|
+| `conversation-context-export`（ `.dev/contexts/` とPRコメント） | 設計判断・却下案・失敗試行・制約・引き継ぎを1つのexportファイルに書き出す | exportファイルを廃止し、中身を3層へ分解する。今回限りの判断・却下案・非対応理由は `llm-wiki-pr` がPR概要欄へ組み込み、未完了作業の引き継ぎは `next.d/` へ置き、再利用する知見は `llm-wiki-write` で `wiki/` へ編み込む |
+| `kuden:github` | PRタイトル・概要欄構成・リンク保全・並行編集・指摘対応・squash mergeの作法 | `llm-wiki-pr` に統合し、PR作成・更新・merge時に上記の3層振り分けとあわせて実行する |
+| `sanity-review` | `.dev/contexts/` ・PR概要欄・差分を突合してレビュー報告書を作成する | `llm-wiki-review` が担い、専用exportファイルの代わりにPR概要欄・ `next.d/` ・ `wiki/` ・差分を読み合わせて主張と判断プロセスを検証する |
+
+shokai方式ではPR概要欄と独立した `.dev/contexts/` の2つを突き合わせられる一方、本wiki方式では今回限りの判断をPR概要欄へ統合するため、PR作成前の会話圧縮や別session移行時に未移管の見送り理由を失いうる構造差が残る。
+
 ## 中断するまで作業台帳は作らない
 
 興味や未解決の問いはタスクではない。「試す価値を調べる」のように具体的な行動が決まり、次の機会に持ち越すとき、未着手でもGit管理の `next.d/` に一件一ファイルで記録する。着手済みの持ち越しは必ず記録し、同じsessionで完結する作業には作らない。file-backだけでは中断を意味しない。
