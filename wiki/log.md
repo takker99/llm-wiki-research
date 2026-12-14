@@ -741,3 +741,7 @@ root schema移行で形式だけでなく、現行schemaを説明する記述が
 ## [2026-12-14] file-back | PR #10のレビューに基づく設計草案の表現訂正
 
 [PR #10のレビュー](https://github.com/takker99/llm-wiki-research/pull/10#issuecomment-7700002183)を受け、[[テンプレート草案 作業台帳とPRレビューの分担]]のPR #9相対表現とPR #8コメントへの根拠帰属を一次資料に合わせて訂正し、[[自己消費ループ]]へ接続した。analyses更新1件。
+
+## [2026-12-14] file-back | shokai/agent-skillsの検証プロトコルとkuden心得の取り込み判断
+
+[[2026-12-14 shokai agent-skills (sanity-review・kuden)]] を原典として新設し、[[テンプレート草案 作業台帳とPRレビューの分担]] に対象非依存8節テンプレート・ハイブリッドモデル要件・references分離の設計判断を反映。[[日本語矯正Agent Skill群の設計空間]] には `kuden:writing` の心得3・4と構造散文化アンチパターンの衝突および `references/writing.md` 同梱判断を編み込んだ。sources新規1件、analyses更新2件。
