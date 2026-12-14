@@ -725,3 +725,11 @@ root schema移行で形式だけでなく、現行schemaを説明する記述が
 ## [2026-12-14] file-back | PR #8の独立レビューで確認した記録の限界
 
 [PR #8のレビュー](https://github.com/takker99/llm-wiki-research/pull/8#issuecomment-7698520961)から、未記載と不採用案なしを区別できない例を[[テンプレート草案 Contextを用途別に生成する]]に反映した。概念ページの要約は元の主題を中心に戻した。analyses 1件、concepts 2件を更新。
+
+## [2026-12-14] file-back | 作業台帳とレビューの具体設計
+
+[[テンプレート草案 作業台帳とPRレビューの分担]]を新設し、[[テンプレート草案 Contextを用途別に生成する]]から接続。analyses新規1件・更新1件。PR #8での試行と未実装の運用を分けた。
+
+## [2026-12-14] file-back | PR作成前に判断を失いうる条件
+
+[PR #9のレビュー](https://github.com/takker99/llm-wiki-research/pull/9#issuecomment-7699038778)を受けて[[テンプレート草案 作業台帳とPRレビューの分担]]に残件の正本と未決の引き継ぎ条件を記録した。[[2026-12-14 レビューで重要なのは検証ではなく主張の方 (shokai)]]を原典に接続。analyses更新1件、sources新規1件。
