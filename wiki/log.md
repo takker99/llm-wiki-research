@@ -757,3 +757,7 @@ root schema移行で形式だけでなく、現行schemaを説明する記述が
 ## [2026-12-14] file-back | PR #10 再レビューの派生知見（外部CLI上書き・再構築回帰・summary主題脱落）
 
 [PR #10 の再レビュー](https://github.com/takker99/llm-wiki-research/pull/10#issuecomment-7701243725)で得た派生知見3点を編み込んだ。[[テンプレート草案 作業台帳とPRレビューの分担]] に外部CLI既定設定の明示上書き実測とスキル大幅再構築時の過去修正回帰を追記し、[[index.md存廃の設計判断]] にsame-edit更新時の既存主題脱落インシデント（ PR #8 と #10 ）を記録した。analyses更新2件。
+
+## [2026-12-14] file-back | PR #10 の方針確定（Callout統一・SKILL文面へのwriting.md自己適用）
+
+PR #10 の人間判断事項のうち、単独実行警告の `> [!WARNING]` Callout 統一、出力先固定理由と担当tier未確認時の扱い明文化、および [[プロンプト自己言及汚染]] 回避のための `llm-wiki-review/SKILL.md` 自身への `writing.md` 心得3・4自己適用を [[テンプレート草案 作業台帳とPRレビューの分担]] に反映した。analyses更新1件。
