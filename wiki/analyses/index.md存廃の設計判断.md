@@ -1,5 +1,5 @@
 ---
-summary: "index維持⇔廃止の論争史（Cosense批判の分解・audit・PGE-2026A実装実験＋baseline/after・中間点検）を経て、2026-11-02にstress-round（読み系4課題）クリーンでtemplateのデフォルト反転を採用：frontmatter summary正本＋--catalog・index.md廃止（tentatively-adopted）。2026-11-17に研究wiki自身も150ページで移行。silent recall failureはincident-baseで継続観測"
+summary: "index維持⇔廃止の論争史（Cosense批判の分解・audit・PGE-2026A実装実験＋baseline/after・中間点検）を経て、2026-11-02にstress-round（読み系4課題）クリーンでtemplateのデフォルト反転を採用：frontmatter summary正本＋--catalog・index.md廃止（tentatively-adopted）。2026-11-17に研究wiki自身も150ページで移行。silent recall failureはincident-baseで継続観測し、2026-12-14にsame-edit更新時の既存主題脱落（ PR #8 と #10 ）を記録"
 sources: "[[2026-08-11 Karpathy LLM Wiki Gist]]", "[[IndexとLog]]", "[[LLM Wikiのスケーラビリティ]]", "[[Cosenseのリンク概念]]", "[[リポジトリ分析 microsoft-llmwiki]]", "[[パイロット分析 横断所見]]", "[[Cosense Skillとgraspに学ぶQuery近傍読解とIngest書き込み設計]]"
 tags: [template-design, llm-wiki-pattern, cosense, navigation]
 status: tentatively-adopted
@@ -160,6 +160,15 @@ template改稿実装の注意: PGE分岐後にtemplateへ別改訂が入って�
 template反転後、研究wiki自身も同schemaへ移行した。`index.md`・`overview.md` を削除し、150ページ全件にfrontmatter `summary:` を付与した。summaryは旧index.mdの1行要約を移し、既存summaryが1件あったページはそれを維持した。移行は機械的に完了し、lintはORPHAN 0・summary欠落0。
 
 旧index.mdは全ページへのリンクを持っていたが、削除後の孤立ページは0だった。各ページ間の相互リンクとsources/conceptsの接続が発見経路として機能していたためである。`--catalog` の出力も旧indexと同等の情報量を保っている。残る検証は、通常Queryでのsilent recall failureと、summary更新のsame-edit遵守の実運用観測。
+
+### 実運用インシデント: same-edit更新時の既存主題脱落（2026-12-14）
+
+[PR #8 のレビュー](https://github.com/takker99/llm-wiki-research/pull/8#issuecomment-7698520961)に続き、[PR #10 の再レビュー](https://github.com/takker99/llm-wiki-research/pull/10#issuecomment-7701243725)でも、既存ページへの追記に合わせて `summary:` を同時更新した際に新規トピックへ偏り、本文に残る既存の核となる主題が削ぎ落とされる事象が再発した。
+
+- [[日本語矯正Agent Skill群の設計空間]]: `kuden:writing` と `.agents/references/writing.md` の記述を追加した際、base版の `summary:` にあった3主題（検出と判断の分離、無制約推敲の事実破壊、機械文体lint過剰規制による研究ノート構造散文化アンチパターン）がすべて脱落した。
+- [[テンプレート草案 作業台帳とPRレビューの分担]]: `shokai/agent-skills` 取り込みを反映した際、base版の `summary:` にあった「レビューの深さと修正範囲を独立に選び、検証結果をwikiへ戻す」が脱落した。
+
+same-edit規則の失敗には「更新し忘れて陳腐化する」だけでなく、「更新したが新規差分だけで上書きして既存主題を消し、カタログ検索のrecallを落とす」形態がある。`summary:` を書き換える際は、追記内容の要約ではなくページ全体の主題が残っているかを旧 `summary:` と対照して確かめる必要がある。
 
 ## 検証メモ
 
