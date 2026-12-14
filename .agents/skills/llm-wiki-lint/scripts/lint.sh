@@ -48,9 +48,17 @@ while read -r page; do
   fi
   fm="$(awk 'NR==1{next} /^---$/{exit} {print}' "$page")"
   # summary must be a single non-empty line: comments, empty strings, block
-  # scalars (| or >) and indented continuation lines all fail here.
+  # scalars (| or >) and indented continuation lines all fail here. A quoted
+  # value must also close properly (an optional trailing comment is allowed),
+  # and a backslash inside double quotes fails: YAML would read "\s" as an
+  # invalid escape, so LaTeX summaries belong in single quotes.
   summary_ok="$(printf '%s\n' "$fm" | awk '
-    BEGIN { q = sprintf("%c", 39) }
+    BEGIN {
+      q = sprintf("%c", 39)
+      dq = "\""
+      dq_re = "^" dq "[^" dq "]*" dq "([ \t]*#.*)?$"
+      sq_re = "^" q "(([^" q "]|" q q ")*)" q "([ \t]*#.*)?$"
+    }
     /^summary:/ {
       found = 1
       val = $0
@@ -58,15 +66,30 @@ while read -r page; do
       sub(/[ \t]+$/, "", val)
       if (val ~ /^[|>][-+]?([ \t]+#.*)?$/) bad = 1
       first = substr(val, 1, 1)
-      last = substr(val, length(val), 1)
-      if ((first == "\"" && last == "\"") || (first == q && last == q)) {
-        val = substr(val, 2, length(val) - 2)
+      if (first == dq) {
+        if (val ~ dq_re) {
+          inner = val
+          sub("^" dq, "", inner)
+          sub(dq "([ \t]*#.*)?$", "", inner)
+          if (inner ~ /\\/) bad = 1
+        } else {
+          bad = 1
+        }
+      } else if (first == q) {
+        # In single quotes, '' is the escape for a literal quote.
+        if (val ~ sq_re) {
+          inner = substr(val, 2)
+          sub(q "([ \t]*#.*)?$", "", inner)
+        } else {
+          bad = 1
+        }
       } else {
-        sub(/[ \t]+#.*$/, "", val)
-        if (val ~ /^#/) bad = 1
+        inner = val
+        sub(/[ \t]+#.*$/, "", inner)
+        if (inner ~ /^#/) bad = 1
       }
-      gsub(/[ \t]/, "", val)
-      if (val == "") bad = 1
+      gsub(/[ \t]/, "", inner)
+      if (inner == "") bad = 1
       check_next = 1
       next
     }
