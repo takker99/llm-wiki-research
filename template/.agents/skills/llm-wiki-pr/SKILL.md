@@ -7,7 +7,7 @@ description: GitHub PRを作成・更新・mergeする時、レビュー指摘�
 
 PRの作成・更新・merge、レビュー指摘への対応、GitHub上の文章作成、他文書からのissue・PR・commit参照では以下に従う。repoのドキュメント、PRテンプレート、Commit規約に別の定めがあればそちらを優先する。
 
-- 文章の書き方と解釈ブレ防止: [references/writing.md](references/writing.md) を読む
+- 文章の書き方と解釈ブレ防止: [.agents/references/writing.md](../../references/writing.md) を読む
 - 画像・動画を貼る時: [references/media-upload.md](references/media-upload.md) を読む
 - 親子PRを組む時: [references/stacked-pr.md](references/stacked-pr.md) を読む
 

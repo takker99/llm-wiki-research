@@ -64,7 +64,7 @@ Lintは蓄積全体の健全性を、Reviewは今回の変更とその判断を�
 
 PR #10の初版実装では、両skillを32〜48行へ過度に圧縮したため、[[2026-12-14 shokai agent-skills (sanity-review・kuden)]] が品質担保のために組み込んでいた実務プロトコル（差分前の概要欄評価、author照合、プロセス検証5観点、インラインコメント取得、PRタイトル・リンク保全・squash本文の心得）が欠落した。
 
-`sanity-review` 特有の `.dev/contexts/` 前提・Claude Opus限定・総合判定を除いた汎用プロトコルは本体へ取り込みつつ、常時は不要な手順（画像・動画アップロード、親子PR）と調整済み文章心得は `llm-wiki-pr/references/` へ、報告書フォーマットは `llm-wiki-review/TEMPLATE.md` へ分離した。これにより、[[Instruction Dilution]] を抑えながら実務品質を保つ。文章心得の調整方針は [[日本語矯正Agent Skill群の設計空間]] に整理した。
+`sanity-review` 特有の `.dev/contexts/` 前提・Claude Opus限定・総合判定を除いた汎用プロトコルは本体へ取り込みつつ、常時は不要な手順（画像・動画アップロード、親子PR）は `llm-wiki-pr/references/` へ、報告書フォーマットは `llm-wiki-review/TEMPLATE.md` へ分離した。さらに、文レベルの解釈ブレ防止と表記規律は操作トリガーが異なる `llm-wiki-write`・`llm-wiki-pr`・`llm-wiki-review` の3スキルに直交して共通するため、スキル統合ではなく `.agents/references/writing.md` を単一正本として3スキルから共有参照する構成とした。これにより、[[Instruction Dilution]] を抑えながら実務品質を保つ。文章心得の調整方針と層分離の根拠は [[日本語矯正Agent Skill群の設計空間]] に整理した。
 
 ## 外部指摘の根拠と規則の適用範囲を分けて確かめる
 

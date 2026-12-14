@@ -135,7 +135,7 @@ argument-hint: "[PR-URL-or-number]"
 ## 手順5: 修正前の記録
 
 1. 投稿直前に対象headの一致を確認する。
-2. 同ディレクトリの [TEMPLATE.md](TEMPLATE.md) を読み込み、8節の見出しを固定して日本語で報告書を作成する。文章とリンク記法は [../llm-wiki-pr/references/writing.md](../llm-wiki-pr/references/writing.md) および `llm-wiki-pr` のリンク保全規則に従う。
+2. 同ディレクトリの [TEMPLATE.md](TEMPLATE.md) を読み込み、8節の見出しを固定して日本語で報告書を作成する。文章とリンク記法は [.agents/references/writing.md](../../references/writing.md) および `llm-wiki-pr` のリンク保全規則に従う。
 3. 総合判定は出さない。該当なしと未確認を区別し、問題がない節は「特になし」と書く。
 4. **報告書はチャットに出力し、同じ内容をPRコメントとして投稿する。** 投稿を委任元が担う場合は本文を返し、二重投稿しない。
 

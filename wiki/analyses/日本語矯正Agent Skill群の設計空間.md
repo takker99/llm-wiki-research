@@ -1,5 +1,5 @@
 ---
-summary: "OSS矯正skill 8種とkuden:writingの比較。「検出は機械・判断はAI」、無制約推敲の事実破壊、構造散文化アンチパターンを踏まえ、PR/レビュー向け文章心得を構造化記法例外つきでreferences/へ同梱する設計（status: tentatively-adopted, 2026-12-14更新）"
+summary: "OSS矯正skill 8種とkuden:writingの比較。マクロ操作skill群と直交するミクロ文章層を構造化記法例外つきで.agents/references/writing.mdに集約し、write/pr/reviewの3スキルから共有参照する設計（status: tentatively-adopted, 2026-12-14更新）"
 status: tentatively-adopted
 date: 2026-10-27
 updated: 2026-12-14
@@ -46,7 +46,8 @@ OSSコミュニティの日本語文体・語彙矯正Agent Skill群を、LLM Wi
   - したがって `lint.sh` で機械的に禁止してよい表層ルールは **`CHAR_DRIFT`（簡体字・繁体字混入）** と **`STYLE_SPACE`（和欧間の不要な半角空白）** のみに限定し、構造化された研究ノート（箇条書き・番号付きリスト・階層リスト・ラベル付き箇条書き `- **項目名**: 説明`・表・Callout）を阻害する機械検査は入れてはならない
 - **6項目言い直しテスト・対比例文の配置**: SKILL.md本体に載せるかreferencesに退避するかは、トークン上限（5,000未満）との兼ね合いで決める → [[AGENTS.md+SKILL.md二層設計]]
 - 規約文書自体の文体が手本になる問題は[[プロンプト自己言及汚染]]
-- **`kuden:writing` との比較と `references/writing.md` 同梱判断（2026-12-14）**: [[2026-12-14 shokai agent-skills (sanity-review・kuden)]] の `kuden:writing` のうち、心得1（解釈ブレ防止）・心得2（誰の何の話か明示）・心得5（和欧間空白禁止）・心得6（URL末尾句点禁止）は、本wikiの命題構造保全と `STYLE_SPACE` に整合する。一方、心得3（`**bold**` 禁止）と心得4（丸括弧禁止）を一律適用すると、上記の構造散文化アンチパターン（ラベル付き箇条書き・表・Calloutの平坦化）と衝突する。また「文章を書く時すべて読む」横断skillを独立新設すると、操作トリガー中心の本テンプレートでは複数LLMでの自動ロードが不安定になり [[Instruction Dilution]] も増えるため、構造化記法を例外として調整した `llm-wiki-pr/references/writing.md` を同梱し `llm-wiki-pr`・`llm-wiki-review` から明示参照する構成を採った（→ [[テンプレート草案 作業台帳とPRレビューの分担]]）
+- **`kuden:writing` との比較と `.agents/references/writing.md` 共有参照の判断（2026-12-14）**: [[2026-12-14 shokai agent-skills (sanity-review・kuden)]] の `kuden:writing` のうち、心得1（解釈ブレ防止）・心得2（誰の何の話か明示）・心得5（和欧間空白禁止）・心得6（URL末尾句点禁止）は、本wikiの命題構造保全と `STYLE_SPACE` に整合する。一方、心得3（`**bold**` 禁止）と心得4（丸括弧禁止）を一律適用すると、上記の構造散文化アンチパターン（ラベル付き箇条書き・表・Calloutの平坦化）と衝突する。
+- **マクロ操作層とミクロ文章層の直交性（`llm-wiki-write` と `llm-wiki-pr` を統合しない理由）**: `llm-wiki-write`（知識ネットワークへの編み込み手順・`[[wikilink]]`・`sources/`・`log.md`）と `llm-wiki-pr`（今回限りの変更判断・GitHub運用・動作確認・squash merge）は時間軸・構造単位・リンク記法が異なるマクロ操作層であり、1スキルへ統合すると [[Instruction Dilution]] とトリガー混線を招く。一方、文レベルの解釈ブレ防止と表記規律（ミクロ文章層）は両者および `llm-wiki-review` に直交して共通に効く。独立した横断skillにすると複数LLMで自動ロードが不安定になりやすいため、操作skillは3つに分けたまま、構造化記法例外つきで調整した `.agents/references/writing.md` を単一正本として置き、3スキルすべてから明示パスで共有参照する構成を採った（→ [[テンプレート草案 作業台帳とPRレビューの分担]]）
 
 ## Open Question
 

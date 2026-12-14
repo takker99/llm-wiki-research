@@ -745,3 +745,7 @@ root schema移行で形式だけでなく、現行schemaを説明する記述が
 ## [2026-12-14] file-back | shokai/agent-skillsの検証プロトコルとkuden心得の取り込み判断
 
 [[2026-12-14 shokai agent-skills (sanity-review・kuden)]] を原典として新設し、[[テンプレート草案 作業台帳とPRレビューの分担]] に対象非依存8節テンプレート・ハイブリッドモデル要件・references分離の設計判断を反映。[[日本語矯正Agent Skill群の設計空間]] には `kuden:writing` の心得3・4と構造散文化アンチパターンの衝突および `references/writing.md` 同梱判断を編み込んだ。sources新規1件、analyses更新2件。
+
+## [2026-12-14] file-back | マクロ操作skillとミクロ文章心得の直交性と共有参照
+
+`llm-wiki-write` と `writing.md`（`kuden:writing` 由来）を比較し、マクロ操作層（`write`・`pr`・`review`）とミクロ文章層の直交性を [[日本語矯正Agent Skill群の設計空間]] と [[テンプレート草案 作業台帳とPRレビューの分担]] に反映した。文章心得の正本を `.agents/references/writing.md` へ移し3スキル共通参照とした。analyses更新2件。
