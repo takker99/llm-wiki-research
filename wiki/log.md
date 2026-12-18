@@ -774,9 +774,9 @@ PR #10 の人間判断事項のうち、単独実行警告の `> [!WARNING]` Cal
 
 [[テンプレート草案 作業台帳とPRレビューの分担]] に、`conversation-context-export`・`kuden:github`・`sanity-review` と本wikiの3層（ `next.d/`・PR概要欄・ `wiki/` ）および `llm-wiki-pr`・`llm-wiki-review` の対応表と、exportファイル廃止に伴う構造差を追記した。analyses更新1件。
 
-## [2026-11-18] fix | summary検証とcatalog出力の汎用改善をtemplateへ還流
+## [2026-12-14] fix | summary検証とcatalog出力の汎用改善をtemplateへ還流
 
-MACS-2026Aのtemplate移行レビューで見つかった汎用改善だけを `template/` と root `.agents/` に還流した。MACS固有の図表・frontmatter形式・注意節はこのrepoのtemplateには入れていない。
+2026-11-18のMACS-2026A template移行レビューで見つかった汎用改善だけを `template/` と root `.agents/` に還流した。MACS固有の図表・frontmatter形式・注意節はこのrepoのtemplateには入れていない。
 
 - lint: `summary:` の引用符閉じ忘れと、二重引用符の中のバックスラッシュ（LaTeXの `\s` など）を失敗として検出するようにした。LaTeXを含むsummaryは単一引用符で書く
 - write/lint SKILL: 上記の単一引用符ルールと、lintが検出する範囲を明記した
