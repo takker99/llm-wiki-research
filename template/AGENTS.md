@@ -73,6 +73,7 @@ wiki/
 ### Lint
 
 「lintして」と言われたら `.agents/skills/llm-wiki-lint/SKILL.md` を読んで従う。
+lintはread-onlyの診断と承認後の治療からなり、治療は `.agents/skills/llm-wiki-write/SKILL.md` に従い、意味を変える変更はingestへ回す。
 疑問があれば自律的にlintを提案してよい。
 
 ### File-back（常時行動）
