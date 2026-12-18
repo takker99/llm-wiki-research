@@ -1,11 +1,11 @@
 ---
 name: llm-wiki-write
-description: ソースのingestや、Query回答・対話知見のfile-backによって、wikiのページを作成・更新して知識ネットワークに編み込む。ユーザーが「ingestして」「file-backして」と言った時、またはfile-backの提案が承諾された時に使用する。
+description: ソースのingestや、Query回答・対話知見のfile-back、lintで承認されたリファクタの適用によって、wikiのページを作成・更新して知識ネットワークに編み込む。ユーザーが「ingestして」「file-backして」と言った時、またはfile-backの提案が承諾された時に使用する。
 ---
 
-# Wiki Write (Ingest / File-back)
+# Wiki Write (Ingest / File-back / Lint治療)
 
-外部ソースのingest、またはQuery回答・対話で生まれた知見のfile-backによって、`wiki/`のページを作成・更新し知識ネットワークに編み込む操作。
+外部ソースのingest、Query回答・対話で生まれた知見のfile-back、またはlintで承認された修正・リファクタの適用によって、`wiki/`のページを作成・更新し知識ネットワークに編み込む操作。
 ディレクトリ構成・命名・機械要件は`AGENTS.md`に従う。文レベルの書き方と解釈ブレ防止は [.agents/references/writing.md](../../references/writing.md) に従う。
 
 ## 手順
@@ -14,6 +14,7 @@ description: ソースのingestや、Query回答・対話知見のfile-backに�
    - Ingest時: 対象ソースを読む。PDF等の非テキストソースは、まずテキスト抽出して読む。図表が重要と判断したページのみ、当該ページと前後数ページを画像化して読む
    - 外部URLソースは、人間からアーカイブの指示があれば `raw/` に保存し、なければ `source_url:` で参照する
    - File-back時: 人間が承諾したQuery回答や対話の知見を入力として手順2へ進む
+   - Lint治療時: lintのトリアージで人間が承認した修正・リファクタ計画を入力として手順2へ進む
 2. 既存ページとの接続点・文脈・スタイルを把握する
    - `bash .agents/scripts/search-pages.sh "<検索語>"`で既存ページとの接続点と未カバー領域を特定する。全体像が必要な時は`bash .agents/scripts/search-pages.sh --catalog`で全ページの要約付きカタログを出力する
    - 更新候補の既存ページと、新規作成予定の概念名に言及している既存ページを`bash .agents/scripts/read-page.sh "<タイトル>"`で読む。新規作成のつもりでも、すでに複数ページから未作成リンクとして言及されている文脈がないか確かめる
@@ -21,6 +22,7 @@ description: ソースのingestや、Query回答・対話知見のfile-backに�
 3. 要点と編み込み計画を人間と議論する
    - Ingest時: ソースの要点3〜5個と、どの既存ページを更新し何を新規ページとして切り出すかの編み込み計画を提示し、何を重視するか聞く
    - File-back時: 提案時に作成・更新対象が合意済みであればそのまま手順4へ進む
+   - Lint治療時: 承認済みの治療計画があるため手順4へ進む
 4. ページを作成・更新する
    - Ingest時は`wiki/sources/YYYY-MM-DD タイトル.md`を作成する。要約、関連する`concepts/`・`entities/`・`analyses/`へのリンク、情報源へのポインタを含める。既存の`sources/`ページの本文を書き換えた時も手順5に従い、同じ編集で`summary:`を見直す（要約の過去の状態はgit履歴で参照できる）
    - 新規の`concepts/`・`entities/`・`analyses/`ページを作成し、関連する既存ページと相互に`[[wikilink]]`を張る
@@ -29,7 +31,7 @@ description: ソースのingestや、Query回答・対話知見のfile-backに�
 5. リンク接続を確認し、要約を同期する
    - 追加・変更したリンク表記が接続先の既存ページタイトルと一致しているか確かめる。表記ゆれで繋がっていない箇所があれば修正する
    - 新規ページは作成時にfrontmatter `summary:`（1行・1〜2文）を必ず付ける。既存ページの本文を書き換えた時は、同じ編集でそのページの`summary:`も見直す（要約は検索と`--catalog`カタログの正本）
-   - `wiki/log.md`に`ingest`または`file-back`のエントリを追記し、本文に触れたページ数の内訳を記録する
+   - `wiki/log.md`に操作に応じたaction（`ingest`、`file-back`、lint治療時は`lint`）のエントリを1件追記し、本文に触れたページ数の内訳を記録する
    - logは追記専用。既存エントリは変更・削除しない（追記前に `git diff wiki/log.md` で確認してよい）
    - `bash .agents/skills/llm-wiki-lint/scripts/lint.sh`を実行し、孤立ページ、オープンリンク（未作成ページへのリンク）、frontmatterの欠落、画像リンクの解決がないか機械検証する。オープンリンクは欠陥ではないので、表記・パス形式の確認だけ行い、意図的なものは残す
 

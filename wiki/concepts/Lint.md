@@ -1,12 +1,12 @@
 ---
-summary: "wikiの健全性チェック。矛盾検出＋新調査課題の提案。未解決リンクは参照数で分類し、OPEN_LINK語彙の正本を持つ"
+summary: "wikiの健全性チェック。診断（機械・意味・構造）→トリアージ→承認後の治療のワークフローと、未解決リンクを参照数で分類するOPEN_LINK語彙の正本を持つ"
 sources: [[2026-08-11 Karpathy LLM Wiki Gist]], "[[2026-08-11 KarpathyのLLM Wiki勉強会 (nishio)]]", "[[リポジトリ分析 microsoft-llmwiki]]", "[[2026-10-27 LLM知識ベースの言語ドリフト検証]]"
 tags: [template-design, llm-wiki-pattern]
 ---
 
 # Lint
 
-LLM Wikiの3基本操作の1つ。wikiの健全性を定期的にチェックするプロセス。
+LLM Wikiの3基本操作の1つ。wikiの健全性を定期的にチェックするプロセス。診断（機械・意味・構造）と、承認後の治療（リファクタ/re-ingest）を含む健康管理ワークフローとして整理する（2026-12-18）。
 
 ## Karpathyの定義するチェック項目
 
@@ -31,13 +31,46 @@ tsurubeeの運用報告: ingestを繰り返すと「`agent-harness`と`エージ
 
 ## 当wikiでの実装
 
-AGENTS.mdでは機械チェックと意味チェックに分類:
-1. 機械チェック: 孤立ページ、オープンリンク（未解決wikilink）、index未掲載、raw/参照不整合
-2. 意味チェック: 矛盾、古い主張、概念ページ不在、クロスリファレンス不足
-3. 新しい調査課題とソースの提案
-4. 重大度別報告 + 機械的問題の自動修正提案
+AGENTS.mdと `.agents/skills/llm-wiki-lint/SKILL.md` では、診断・トリアージ・治療の3段階で進める:
+1. 機械チェック: 孤立ページ、オープンリンク（未解決wikilink）、frontmatter `summary:` の欠落・形式不正、raw/参照不整合、sources/の情報源ポインタ欠落、同一行内の重複リンク（`SAME_LINE_DUPLICATE`）
+2. 意味チェック: 矛盾、古い主張、概念ページ不在、クロスリファレンス不足、`summary:` の陳腐化
+3. 構造チェック（deep lint）: 重複ページ・表記揺れ、肥大化/過小ページ、リンク密度、命名の一貫性、ディレクトリの偏り
+4. トリアージと報告: 機械修正 / リファクタ / re-ingest / 成長提案に分類し、診断結果と治療計画を重大度別に報告する。適用は承認後
 
 スクリプト: `bash .agents/skills/llm-wiki-lint/scripts/lint.sh`（[[AGENTS.md+SKILL.md二層設計]]のskill同梱構成。参考: [[MCP不採用とAGENTS.md+SKILL.md二層採用の根拠]]）
+
+## 診断と治療（2026-12-18拡張）
+
+KarpathyのLintは「LLMに健康診断を依頼する」操作で、原文はページ間の矛盾・新しいソースに取って代わられた古い主張・孤立ページ・概念ページ不在・クロスリファレンス不足・データギャップの検出と、新しい問い・ソースの提案までを挙げる。nishioはこれを「単なる健全性チェックではなく、wikiの成長方向の提案までやる」と読み、tsurubeeの実運用でも「検出して修正提案を返してくれる」と報告されている。つまり評価と提案は元からLintの一部であり、機械チェックだけではない。
+
+一方、原文は修正の自動適用までは言っていない。Queryがfile-backで書き込むのと同じように、Lintも「診断→トリアージ→治療」のワークフローとして書き込みまで含められるが、診断と治療は分ける。
+
+| 段階 | 内容 | 書き込み |
+|---|---|---|
+| 診断 | 機械・意味・構造のチェック | しない |
+| トリアージ | 機械修正 / リファクタ / re-ingest / 成長提案に分類 | しない |
+| 治療 | 承認された項目をwrite SKILLで適用 | する |
+
+**リファクタは意味保存、re-ingestは意味変更**。ページの統合・分割・rename・節の移動・リンク修理はリファクタ。古い主張の更新や矛盾の解消はrawに戻るre-ingestであり、Lintの治療として直接書き換えない。この線引きがないと、Lintが「構造の整理」の名目で知識の内容を変えてしまい、何が変わったか追えなくなる。
+
+### 構造の診断（deep lint）
+
+- 同一概念の重複ページ・表記揺れ
+- 肥大化ページの分割候補、小さすぎるページの統合候補
+- リンク密度・孤立ハブ・クロスリファレンスの偏り
+- 命名の一貫性（用語集・aliasがある場合はそれらとの照合）
+- ディレクトリの偏り（analysesの肥大化など）→ 株分けの提案
+
+routine lint（機械＋意味＋要約）とdeep lint（構造）は分ける。deepは月次か、ingestがN件溜まった時に実行する。全ページを毎回読むとコストが跳ね、役割記述のままでよいページを大量に誤検出する。
+
+### 治療の原則
+
+- 診断中は書き換えない。検出と適用を同じパスで混ぜない
+- 適用は提案主義に従い、人間の承認を得てから `.agents/skills/llm-wiki-write/SKILL.md` の手順で行う
+- 1リファクタ1コミット。適用後にlintを再実行する
+- 分割（株分け）は移動ではなくコピーとして提案する
+- 意味を変える変更はre-ingestへ引き渡す。Lintの治療でrawを読まずに主張を書き換えない
+- 適用した内容は `log.md` に `lint` エントリとして残す
 
 ## 機械lintの実装例（Microsoft llmwiki）
 
@@ -45,8 +78,7 @@ AGENTS.mdでは機械チェックと意味チェックに分類:
 broken-links（error）/ **stale-entries**（error: indexエントリ→削除ファイル）/
 orphan-pages（warning）/ **index-completeness**（warning: index未掲載）/
 missing-pages（info: 参照のみで未作成）/ frontmatter-validation。
-当wikiの機械チェックにない分類は **stale-entries**（indexエントリの陳腐化検出）と
-**index-completeness**（index掲載漏れの分離）で、機械チェック拡張の参考になる。
+stale-entries（indexエントリの陳腐化検出）と index-completeness（index掲載漏れの分離）は、当wikiでは2026-11にindex.mdを廃止して各ページのfrontmatter `summary:` を正本にしたことで扱わなくなった。カタログは `search-pages.sh --catalog` で都度生成するため、indexの陳腐化・掲載漏れは起きない。
 → [[リポジトリ分析 microsoft-llmwiki]]
 
 ## 赤リンクと参照数分類lint
@@ -72,6 +104,6 @@ reconciliation（可逆的照合）への拡張案: 概念ページの主張文�
 
 - [[Ingest]] — 新しい知識の流入（lintはその品質管理）
 - [[QueryとFile-back]] — 探索（lintはその網羅性チェック）
-- [[IndexとLog]] — lint結果を反映する基盤
+- [[IndexとLog]] — logへの記録と、カタログによる全体像の参照
 - [[LLM Wikiの実運用データ]] — Lintが検出すべきスケール問題
 - [[繋げる力]] — 概念ページの重複ドリフトが繋がりを阻害する

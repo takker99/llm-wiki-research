@@ -782,3 +782,16 @@ PR #10 の人間判断事項のうち、単独実行警告の `> [!WARNING]` Cal
 - write/lint SKILL: 上記の単一引用符ルールと、lintが検出する範囲を明記した
 - search-pages: `--catalog` ではread-pageへの誘導フッターを出さないようにし、カタログ出力を純粋な一覧にした
 - 検証: root lint 150ページPASS、空の `template/wiki` でもPASS、不正summary（`"$\sigma$"`）を入れたfixtureでFAIL、単一引用符に直すとPASS。root `.agents` と `template/.agents` は同期済み
+
+## [2026-12-18] fix | Lintを診断・トリアージ・治療のワークフローへ再構成
+
+PR #5（2026-11-11作成、index.md廃止前に書かれた）のアイデアを、現行のsummary正本・writing.md・review skill構成に合わせて作り直した。
+
+- lint SKILLを、機械・意味・構造の診断（read-only）→トリアージと報告→承認後の治療の3段階に改稿。治療はwrite SKILLに委譲し、ログactionは`lint`で1件に統一
+- 構造の診断（deep lint）をroutine lintから分離し、`--catalog`を起点にする
+- リファクタは意味保存、re-ingestは意味変更の線引きを追加。迷う変更はre-ingest側へ倒す
+- write SKILLの手順1・3にLint治療時の分岐を追加し、手順5のログactionを操作に応じて`ingest`/`file-back`/`lint`へ一般化
+- AGENTS.md（root/template）のLint節に治療の委譲先を追記
+- [[Lint]]の「当wikiでの実装」を現行schemaへ更新し、「診断と治療」節を追加。index.md廃止に伴うMicrosoft llmwikiのstale-entries/index-completenessの扱いも書き換えた
+
+(touched 8 files: 1 existing concept [Lint] + log + lint SKILL×2 + AGENTS.md×2 + write SKILL×2)
