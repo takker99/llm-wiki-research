@@ -795,3 +795,13 @@ PR #5（2026-11-11作成、index.md廃止前に書かれた）のアイデアを
 - [[Lint]]の「当wikiでの実装」を現行schemaへ更新し、「診断と治療」節を追加。index.md廃止に伴うMicrosoft llmwikiのstale-entries/index-completenessの扱いも書き換えた
 
 (touched 8 files: 1 existing concept [Lint] + log + lint SKILL×2 + AGENTS.md×2 + write SKILL×2)
+
+## [2026-12-19] file-back | session間判断引き継ぎとPR前同期の設計反映
+
+EGME-2026A PR #7 の観察と設計相談に基づき、PR作成前後の複数session間で一過性の判断が失われる問題への対処をtemplate・root・研究wikiへ反映した。
+
+- template/rootの `AGENTS.md`・`llm-wiki-pr`・`llm-wiki-review`・`TEMPLATE.md` を更新し、commit本文1〜3行での判断記録、レビュー前の `llm-wiki-pr` 同期、スコープ分離の推奨、手順2・4でのcommit本文照合、手順4での「該当なし」と「記録なし」の区別を導入した（commit `097bcbd`）
+- [[テンプレート草案 作業台帳とPRレビューの分担]] を更新し、PR作成前の未決記述を改定したうえでEGME-2026A PR #7 観察の3要因・過剰反応の切り分け・不採用案の理由を記録した
+- [[log.mdとgit logの分工]] に、3層分担導入後の `log.md`・`next.d/`・commit本文・PR概要欄の役割整理を追記し、`[[テンプレート草案 作業台帳とPRレビューの分担]]` への関連リンクを追加した
+
+(touched 11 files: AGENTS.md×2 + llm-wiki-pr SKILL×2 + llm-wiki-review SKILL×2 + TEMPLATE×2 [097bcbd] + 2 existing analyses + log)
