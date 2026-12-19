@@ -816,3 +816,13 @@ PR #14 のレビュー報告書（ https://github.com/takker99/llm-wiki-research
 - [[IndexとLog]] の論理的依存箇所と `next.d/PR10.md` の未決事項1点目を3層分担後の整理へ更新した。追記専用規約と履歴非改変のため、`wiki/log.md` 既存エントリと既存commit `e39c879` 本文は編集していない
 
 (touched 9 files: AGENTS.md×2 + llm-wiki-pr SKILL×2 + 2 existing analyses + 1 existing concept [IndexとLog] + next.d/PR10.md + log)
+
+## [2026-12-19] file-back | 未commit会話圧縮リスクの受け入れとPR #14 レビュー知見の記録
+
+PR #14 の人間判断事項と新たな知見を研究wikiおよび作業台帳へ反映した。
+
+- [[テンプレート草案 作業台帳とPRレビューの分担]] に、単一session内の未commit会話圧縮リスクの懸念・追加運用3案（途中commit・`next.d/` 先行作成・Draft PR早期作成）の不採用理由と受け入れ決定、および PR #14 レビュー（ https://github.com/takker99/llm-wiki-research/pull/14#issuecomment-7864908304 ）で得た2知見（他リポジトリPRへの `#数字` 短縮参照による誤リンク、既存分析ページの追記のみ更新による矛盾と被リンク1 hop確認の有効性）を記録した
+- `next.d/PR10.md` の未決事項1点目を確定済みへ移し、残る未決事項を2点へ更新した
+- 既存commit `e39c879` 本文および `wiki/log.md` 過去エントリの他リポジトリ短縮表記は、force-pushと追記専用規約の例外を避けるため今回は修正を見送った
+
+(touched 3 files: 1 existing analysis + next.d/PR10.md + log)
