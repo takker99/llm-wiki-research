@@ -795,3 +795,34 @@ PR #5（2026-11-11作成、index.md廃止前に書かれた）のアイデアを
 - [[Lint]]の「当wikiでの実装」を現行schemaへ更新し、「診断と治療」節を追加。index.md廃止に伴うMicrosoft llmwikiのstale-entries/index-completenessの扱いも書き換えた
 
 (touched 8 files: 1 existing concept [Lint] + log + lint SKILL×2 + AGENTS.md×2 + write SKILL×2)
+
+## [2026-12-19] file-back | session間判断引き継ぎとPR前同期の設計反映
+
+EGME-2026A PR #7 の観察と設計相談に基づき、PR作成前後の複数session間で一過性の判断が失われる問題への対処をtemplate・root・研究wikiへ反映した。
+
+- template/rootの `AGENTS.md`・`llm-wiki-pr`・`llm-wiki-review`・`TEMPLATE.md` を更新し、commit本文1〜3行での判断記録、レビュー前の `llm-wiki-pr` 同期、スコープ分離の推奨、手順2・4でのcommit本文照合、手順4での「該当なし」と「記録なし」の区別を導入した（commit `097bcbd`）
+- [[テンプレート草案 作業台帳とPRレビューの分担]] を更新し、PR作成前の未決記述を改定したうえでEGME-2026A PR #7 観察の3要因・過剰反応の切り分け・不採用案の理由を記録した
+- [[log.mdとgit logの分工]] に、3層分担導入後の `log.md`・`next.d/`・commit本文・PR概要欄の役割整理を追記し、`[[テンプレート草案 作業台帳とPRレビューの分担]]` への関連リンクを追加した
+
+(touched 11 files: AGENTS.md×2 + llm-wiki-pr SKILL×2 + llm-wiki-review SKILL×2 + TEMPLATE×2 [097bcbd] + 2 existing analyses + log)
+
+## [2026-12-19] file-back | PR #14 レビュー指摘の自律修正と既存体系の整合
+
+PR #14 のレビュー報告書（ https://github.com/takker99/llm-wiki-research/pull/14#issuecomment-7864908304 ）を受けた自律修正として、テンプレート規則と既存wiki・作業台帳の整合を修正した。
+
+- template/rootの `AGENTS.md` でレビュー前同期の対象を概要欄と `next.d/` へ明確化し、template/rootの `llm-wiki-pr/SKILL.md` で `` `raw/` `` のバッククォート表記を統一した
+- [[テンプレート草案 作業台帳とPRレビューの分担]] の `template/AGENTS.md` 誤帰属を [[log.mdとgit logの分工]] の前提へ訂正し、 https://github.com/takker99/EGME-2026A/pull/7 の追補commit数・未更新範囲を精密化した。対応表・会話圧縮の構造差・不採用案5件目・リンク表記も整合させた
+- [[log.mdとgit logの分工]] の末尾追記節を廃止し、第1・4・5節・推奨文案・`summary:` へ旧→新の系譜を残して書き換え統合した（末尾改行も付与）
+- [[IndexとLog]] の論理的依存箇所と `next.d/PR10.md` の未決事項1点目を3層分担後の整理へ更新した。追記専用規約と履歴非改変のため、`wiki/log.md` 既存エントリと既存commit `e39c879` 本文は編集していない
+
+(touched 9 files: AGENTS.md×2 + llm-wiki-pr SKILL×2 + 2 existing analyses + 1 existing concept [IndexとLog] + next.d/PR10.md + log)
+
+## [2026-12-19] file-back | 未commit会話圧縮リスクの受け入れとPR #14 レビュー知見の記録
+
+PR #14 の人間判断事項と新たな知見を研究wikiおよび作業台帳へ反映した。
+
+- [[テンプレート草案 作業台帳とPRレビューの分担]] に、単一session内の未commit会話圧縮リスクの懸念・追加運用3案（途中commit・`next.d/` 先行作成・Draft PR早期作成）の不採用理由と受け入れ決定、および PR #14 レビュー（ https://github.com/takker99/llm-wiki-research/pull/14#issuecomment-7864908304 ）で得た2知見（他リポジトリPRへの `#数字` 短縮参照による誤リンク、既存分析ページの追記のみ更新による矛盾と被リンク1 hop確認の有効性）を記録した
+- `next.d/PR10.md` の未決事項1点目を確定済みへ移し、残る未決事項を2点へ更新した
+- 既存commit `e39c879` 本文および `wiki/log.md` 過去エントリの他リポジトリ短縮表記は、force-pushと追記専用規約の例外を避けるため今回は修正を見送った
+
+(touched 3 files: 1 existing analysis + next.d/PR10.md + log)
