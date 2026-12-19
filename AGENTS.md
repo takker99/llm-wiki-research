@@ -84,7 +84,7 @@ wikiページとして保存するか提案する。消えていく知識をデ�
 
 ### GitHub PR
 
-作成・概要更新・mergeは `.agents/skills/llm-wiki-pr/SKILL.md`、PRレビューは `.agents/skills/llm-wiki-review/SKILL.md` に従う。該当skillが承諾済みとする範囲のfile-backに限り、再確認は不要。追補commitの後にレビューへ出す前も `llm-wiki-pr` で概要欄を同期する。今回限りの判断、却下した代替案、失敗した試行、人間の指示を伴うcommitでは、その内容をcommit message本文に1〜3行で残す。
+作成・概要更新・mergeは `.agents/skills/llm-wiki-pr/SKILL.md`、PRレビューは `.agents/skills/llm-wiki-review/SKILL.md` に従う。該当skillが承諾済みとする範囲のfile-backに限り、再確認は不要。追補commitの後にレビューへ出す前も `llm-wiki-pr` で概要欄と `next.d/` を同期する。今回限りの判断、却下した代替案、失敗した試行、人間の指示を伴うcommitでは、その内容をcommit message本文に1〜3行で残す。
 
 ### Review（研究の進行管理）
 

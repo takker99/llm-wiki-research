@@ -805,3 +805,14 @@ EGME-2026A PR #7 の観察と設計相談に基づき、PR作成前後の複数s
 - [[log.mdとgit logの分工]] に、3層分担導入後の `log.md`・`next.d/`・commit本文・PR概要欄の役割整理を追記し、`[[テンプレート草案 作業台帳とPRレビューの分担]]` への関連リンクを追加した
 
 (touched 11 files: AGENTS.md×2 + llm-wiki-pr SKILL×2 + llm-wiki-review SKILL×2 + TEMPLATE×2 [097bcbd] + 2 existing analyses + log)
+
+## [2026-12-19] file-back | PR #14 レビュー指摘の自律修正と既存体系の整合
+
+PR #14 のレビュー報告書（ https://github.com/takker99/llm-wiki-research/pull/14#issuecomment-7864908304 ）を受けた自律修正として、テンプレート規則と既存wiki・作業台帳の整合を修正した。
+
+- template/rootの `AGENTS.md` でレビュー前同期の対象を概要欄と `next.d/` へ明確化し、template/rootの `llm-wiki-pr/SKILL.md` で `` `raw/` `` のバッククォート表記を統一した
+- [[テンプレート草案 作業台帳とPRレビューの分担]] の `template/AGENTS.md` 誤帰属を [[log.mdとgit logの分工]] の前提へ訂正し、 https://github.com/takker99/EGME-2026A/pull/7 の追補commit数・未更新範囲を精密化した。対応表・会話圧縮の構造差・不採用案5件目・リンク表記も整合させた
+- [[log.mdとgit logの分工]] の末尾追記節を廃止し、第1・4・5節・推奨文案・`summary:` へ旧→新の系譜を残して書き換え統合した（末尾改行も付与）
+- [[IndexとLog]] の論理的依存箇所と `next.d/PR10.md` の未決事項1点目を3層分担後の整理へ更新した。追記専用規約と履歴非改変のため、`wiki/log.md` 既存エントリと既存commit `e39c879` 本文は編集していない
+
+(touched 9 files: AGENTS.md×2 + llm-wiki-pr SKILL×2 + 2 existing analyses + 1 existing concept [IndexとLog] + next.d/PR10.md + log)
